@@ -137,6 +137,7 @@ Connecting a domain for email means DNS records for authentication, not just rou
 What you reach for when a connection is stuck and you need to know whether the problem is the record, the resolver cache, or the certificate.
 
 - [DNSChecker](https://dnschecker.org) - Propagation view of a record across resolvers worldwide.
+- [DNS Notify](https://dnsnotify.com/dns-change-monitoring/) - Hosted DNS change monitoring for customer domains, with before-and-after record history, nameserver change alerts and SSL certificate expiry reminders.
 - [Google Admin Toolbox Dig](https://toolbox.googleapps.com/apps/dig/) - Browser dig for A, CNAME, TXT, and CAA lookups against authoritative servers.
 - [Google Public DNS](https://dns.google) - Resolver-side lookup, useful for confirming what a large public resolver currently returns and for how long.
 - [SSL Labs Server Test](https://www.ssllabs.com/ssltest/) - Certificate chain and TLS configuration check once the hostname is serving.
@@ -147,8 +148,8 @@ A record that resolves from the authoritative server but not from a public resol
 
 Longer-form guides maintained by CustomDomain™, one per vertical. Vendor-authored, so read them as field notes rather than neutral surveys.
 
-- [Custom domains for agencies](https://customdomain.ai/for/agencies-white-label) - Custom domains for agencies: client domains connected without collecting registrar logins, white-label considerations.
-- [Custom domains for AI agents](https://customdomain.ai/for/ai-agents) - Custom domains for AI agents: MCP setup for Claude, Cursor, VS Code and GitHub Copilot, and what an agent-safe DNS surface looks like.
+- [Custom domains for agencies](https://customdomain.ai/for/agencies-white-label) - Client domains connected without collecting registrar logins, with white-label considerations.
+- [Custom domains for AI agents](https://customdomain.ai/for/ai-agents) - MCP setup for Claude, Cursor, VS Code and GitHub Copilot, and an agent-safe DNS interface.
 - [connect-domain-for-email-platforms](https://github.com/CUSTOM-DOMAIN-APP/connect-domain-for-email-platforms) - Custom sending domains for email platforms: SPF, DKIM and DMARC records for Amazon SES, SendGrid, Postmark and Resend, and automating them.
 - [connect-domain-for-website-builders](https://github.com/CUSTOM-DOMAIN-APP/connect-domain-for-website-builders) - Custom domains for website builders: apex versus subdomain, CNAME flattening, and Next.js on Vercel, Caddy and Cloudflare for SaaS compared.
 
