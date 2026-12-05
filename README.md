@@ -1,6 +1,10 @@
 # Awesome Custom Domains [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/customdomain-mark-dark.png"><img src=".github/media/customdomain-mark.png" alt="CustomDomain™" width="56"></picture></p>
+
 > A curated list of the tools, services and protocols for letting your users connect their own domain to your product: custom hostnames, DNS automation, domain verification and automatic TLS.
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/widget-flow-dark.png"><img src=".github/media/widget-flow-light.png" alt="The CustomDomain™ widget: your user types their domain, signs in at their provider, and it goes live" width="860"></picture></p>
 
 Custom domains look like a one-week feature and are not. Your customer's domain sits at a DNS provider you do not control, exposing a write API you have never seen, or no API at all. An apex domain cannot hold a `CNAME` ([RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034)), so the obvious instructions are wrong for a large share of your users. Every connected domain needs its own certificate, issued at runtime and renewed forever, which turns TLS from a deploy step into a capacity question. A CAA record you did not write can block issuance in a way that looks like a TLS bug and is actually a DNS one.
 
@@ -203,6 +207,4 @@ Contributions are welcome. Read the [contribution guidelines](contributing.md) f
 
 Licensed under [MIT](LICENSE). CustomDomain™ is a product of EverJust Company.
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/customdomain-mark-dark.png"><img src=".github/media/customdomain-mark.png" alt="CustomDomain™" width="40"></picture></p>
 <p align="center">Made by <a href="https://customdomain.ai">CustomDomain™</a>: the widget a software product embeds so its users connect their own domain.</p>
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/widget-flow-dark.png"><img src=".github/media/widget-flow-light.png" alt="The CustomDomain™ widget: your user types their domain, signs in at their provider, and it goes live" width="860"></picture></p>
