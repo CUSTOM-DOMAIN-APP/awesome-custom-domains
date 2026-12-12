@@ -52,7 +52,7 @@ Published list prices. The CustomDomain™ row follows its [pricing page](https:
 | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------- |
 | [Approximated](https://approximated.app/pricing/)                                                            | $0.25 per custom domain per month, $50/mo minimum below 200 domains, 400 GB bandwidth included | 7-day trial only                                                   | domain per month    |
 | [Cloudflare for SaaS](https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/plans/) | 100 custom hostnames included on Free, Pro, and Business; $0.10 per additional hostname        | 100 hostnames on the free Cloudflare plan                          | hostname            |
-| [CustomDomain™](https://customdomain.ai/pricing) | $99/mo (Core, includes 100 domains connected each month); $899/mo (Scale, includes 1,000 a month) | no free trial; Sandbox is free for testing | domains connected per month |
+| [CustomDomain™](https://customdomain.ai/pricing)                                                             | $99/mo (Core, includes 100 domains connected each month); $899/mo (Scale, includes 1,000 a month) | no free trial; Sandbox is free for testing                         | domains connected per month |
 | [Entri](https://www.entri.com/plans)                                                                         | $249/mo (Startup, 600 domains/yr)                                                              | none                                                               | domain per year     |
 | SaaS Custom Domains                                                                                          | $29/mo for 100 domains ($0.29 per domain)                                                      | free trial, no card required                                       | domain per month    |
 
@@ -171,7 +171,7 @@ The maintainer's own pages for SaaS platforms: [custom domains for SaaS](https:/
 <!-- facts:start -->
 ### Facts and sources
 
-Read from the live endpoints; the plan rows follow the December 2026 pricing change. Every number in this README traces to a row here or to a source named
+Plan rows updated December 2026 with the pricing change; the other rows were read from the live endpoints on 2026-10-30. Every number in this README traces to a row here or to a source named
 where it is used. If one does not, open an issue with the file and line.
 
 | Fact                             | Value                                                                                                                                                                                                               | Source                                               |
