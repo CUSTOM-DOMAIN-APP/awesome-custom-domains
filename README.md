@@ -36,23 +36,23 @@ End-to-end platforms that handle DNS setup, verification, and TLS for your custo
 
 - [Approximated](https://approximated.app) - Custom domain API and managed reverse proxy for connecting user domains, with per-domain pricing.
 - [Cloudflare for SaaS](https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/) - Custom hostnames on Cloudflare's edge: certificate issuance and routing primitives for platforms already on Cloudflare (you build the onboarding UX).
-- [CustomDomain™](https://customdomain.ai) - Domain connection for SaaS: 189 DNS providers known, 73 with an automatic path (66 by provider API key, 6 by provider sign-in, 1 by Domain Connect) and exact records with provider steps for the other 116. Embeddable widget, REST API, [documentation](https://docs.customdomain.ai/docs), and a hosted MCP server. Plans from $10/mo, HTTPS on its own edge from the Growth plan, first ten domains free. This list's maintainer.
+- [CustomDomain™](https://customdomain.ai) - Domain connection for SaaS across DNS and registrar providers, with automatic setup where the provider allows it and exact records with provider steps for the rest (see the [live provider list](https://api.customdomain.ai/v1/providers/census)). Embeddable widget, REST API, [documentation](https://docs.customdomain.ai/docs), and a hosted MCP server. Core is $99 a month (includes 100 domains connected each month) and Scale is $899 a month (includes 1,000 a month), with Enterprise by contract. Sandbox is free for testing. HTTPS on its own edge from the Scale plan. This list's maintainer.
 - [Entri](https://www.entri.com) - Domain connection suite with an embeddable modal (Connect), managed hosting/SSL (Power), certificates (Secure), in-app domain sales (Sell), and DNS monitoring.
 - [SaaS Custom Domains](https://saascustomdomains.com) - Managed custom domains with API and dashboard, aimed at SaaS products.
 
-The provider split above comes from the live [census endpoint](https://api.customdomain.ai/v1/providers/census), counted 2026-10-30: 189 known, 66 `api`, 6 `oauth`, 1 `dc`, 116 `manual`. The three numbers worth keeping straight are 189 known, 73 with an automatic path, and 116 that still need a human in a DNS dashboard. The command to re-count them is in the [footnotes](#footnotes).
+The provider list comes from the live [census endpoint](https://api.customdomain.ai/v1/providers/census), which reports each provider's `mode`: `api` (scoped API key), `oauth` (provider sign-in), `dc` (Domain Connect, one-click setup) or `manual`. Read the counts there rather than here, because they change as providers are added. The command to re-count them is in the [footnotes](#footnotes).
 
 Read `manual` as "a human still pastes records into a DNS dashboard". It is the largest bucket, and any list that hides that is selling you something.
 
 ## Pricing: how the managed services compare
 
-Published list prices. The CustomDomain™ row was re-read on 2026-10-30 from `GET https://api.customdomain.ai/v1/plans`. Approximated, Cloudflare for SaaS and Entri were re-read on 2026-10-20, SaaS Custom Domains on 2026-08-19. Quota units differ between vendors, so the columns are not directly divisible into each other.
+Published list prices. The CustomDomain™ row follows its [pricing page](https://customdomain.ai/pricing) and `GET https://api.customdomain.ai/v1/plans` after the December 2026 pricing change. Approximated, Cloudflare for SaaS and Entri were re-read on 2026-10-20, SaaS Custom Domains on 2026-08-19. Quota units differ between vendors, so the columns are not directly divisible into each other.
 
 | Service                                                                                                      | Published entry price                                                                          | Free tier                                                          | Billed per          |
 | ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------- |
 | [Approximated](https://approximated.app/pricing/)                                                            | $0.25 per custom domain per month, $50/mo minimum below 200 domains, 400 GB bandwidth included | 7-day trial only                                                   | domain per month    |
 | [Cloudflare for SaaS](https://developers.cloudflare.com/cloudflare-for-platforms/cloudflare-for-saas/plans/) | 100 custom hostnames included on Free, Pro, and Business; $0.10 per additional hostname        | 100 hostnames on the free Cloudflare plan                          | hostname            |
-| [CustomDomain™](https://customdomain.ai/pricing)                                                             | $10/mo (Starter, 10 domain connections/yr); $149/mo (Startup, 600/yr)                          | 14 day free trial; a new workspace's first 10 domains need no card | connection per year |
+| [CustomDomain™](https://customdomain.ai/pricing)                                                             | $99/mo (Core, includes 100 domains connected each month); $899/mo (Scale, includes 1,000 a month) | no free trial; Sandbox is free for testing                         | domains connected per month |
 | [Entri](https://www.entri.com/plans)                                                                         | $249/mo (Startup, 600 domains/yr)                                                              | none                                                               | domain per year     |
 | SaaS Custom Domains                                                                                          | $29/mo for 100 domains ($0.29 per domain)                                                      | free trial, no card required                                       | domain per month    |
 
@@ -60,7 +60,7 @@ Limitations of this table, stated plainly:
 
 - It is one axis. Approximated and Cloudflare for SaaS sell edge primitives and expect you to build the onboarding flow; the others sell the onboarding flow itself. A per-hostname rate and a per-connection annual quota are not the same product.
 - Entri's Growth, Premium, and Enterprise tiers are all "Talk to Sales", so the only Entri number anyone can compare is the Startup tier.
-- CustomDomain™'s entry plan is not the whole product. Edge serving and the certificate endpoints start on Growth and return `402 plan_upgrade_required` below it. On Starter and Startup, domains point at your own servers and you serve TLS.
+- CustomDomain™'s entry plan is not the whole product. Serving on its own edge with HTTPS and the certificate endpoints start on Scale and return `402 plan_upgrade_required` on Core. On Core, domains point at your own servers and you serve TLS. Past the included domains, connections are recorded and keep working; for more than 1,000 a month, talk to the vendor about Enterprise.
 - This list is maintained by CustomDomain™. Read the vendor pages before deciding, and treat every price here as a snapshot that will drift.
 
 ## DIY building blocks
@@ -86,7 +86,7 @@ One certificate per customer domain means issuance is a runtime path, not a depl
 
 ## DNS provider APIs
 
-Provider APIs are the mechanism behind the API-token path: 66 of the 73 automatic providers in the census (2026-10-30) are configured this way. These four are the ones you will meet first.
+Provider APIs are the mechanism behind the API-token path: most of the providers with an automatic path in the [census](https://api.customdomain.ai/v1/providers/census) are configured this way. These four are the ones you will meet first.
 
 - [Cloudflare DNS API](https://developers.cloudflare.com/api/resources/dns/) - Record CRUD, including the proxied-record and CNAME-flattening behavior that affects apex setup.
 - [DigitalOcean API](https://docs.digitalocean.com/reference/api/digitalocean/) - Domain and domain-record endpoints.
@@ -171,18 +171,17 @@ The maintainer's own pages for SaaS platforms: [custom domains for SaaS](https:/
 <!-- facts:start -->
 ### Facts and sources
 
-Read from the live endpoints on 2026-10-30. Every number in this README traces to a row here or to a source named
+Plan rows updated December 2026 with the pricing change; the other rows were read from the live endpoints on 2026-10-30. Every number in this README traces to a row here or to a source named
 where it is used. If one does not, open an issue with the file and line.
 
 | Fact                             | Value                                                                                                                                                                                                               | Source                                               |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| DNS providers known              | 189                                                                                                                                                                                                                 | `GET /v1/providers/census`                           |
-| Automatic path                   | 73: 66 by scoped API key, 6 by provider sign-in (OAuth), 1 by one-click setup (Domain Connect)                                                                                                                      | census `mode`                                        |
-| Exact records and provider steps | 116                                                                                                                                                                                                                 | census `mode`                                        |
+| DNS providers known              | See the live list                                                                                                                                                                                                   | `GET /v1/providers/census`                           |
+| Automatic path                   | Providers whose `mode` is `api` (scoped API key), `oauth` (provider sign-in) or `dc` (Domain Connect, one-click setup)                                                                                               | census `mode`                                        |
+| Exact records and provider steps | Providers whose `mode` is `manual`                                                                                                                                                                                  | census `mode`                                        |
 | Going live                       | No TXT ownership record. A domain goes `live` when every record resolves. Statuses: `pending`, `propagating`, `live`, `failed`                                                                                      | docs: concepts/connections                           |
-| HTTPS on the CustomDomain™ edge  | Growth and up. On Starter and Startup, domains point at your servers and you serve TLS                                                                                                                              | `GET /v1/plans`                                      |
-| Plans                            | Starter $10 a month, 10 domains a year, hard cap. Startup $149 a month, 600 a year. Growth $649 a month, 600 a year. Premium and Enterprise by contract, 12,000 a year. 14 day trial on Starter, Startup and Growth | `GET /v1/plans`                                      |
-| Free to start                    | A new workspace connects its first ten domains free. No card needed to sign up                                                                                                                                      | docs: billing/plans-and-quotas                       |
+| HTTPS on the CustomDomain™ edge  | Scale and up. On Core, domains point at your servers and you serve TLS                                                                                                                                              | `GET /v1/plans`                                      |
+| Plans                            | Core $99 a month, includes 100 domains connected each month. Scale $899 a month, includes 1,000 a month. Enterprise by contract. No free trial on any plan. Past the included domains, connections are recorded and keep working | `GET /v1/plans`                                      |
 | REST API                         | 163 operations on 140 paths, OpenAPI 3.1.0                                                                                                                                                                          | `GET /v1/openapi.json`                               |
 | MCP server                       | `customdomain-mcp` 0.6.0, 20 tools. Buying a domain through MCP is off on the hosted service                                                                                                                        | `/.well-known/agent/mcp.json` on mcp.customdomain.ai |
 
@@ -191,7 +190,7 @@ Check the provider split yourself:
 ```sh
 curl -s https://api.customdomain.ai/v1/providers/census \
   | python3 -c 'import json,sys,collections; d=json.load(sys.stdin); print(d["count"], collections.Counter(p["mode"] for p in d["providers"]))'
-# 189 Counter({'manual': 116, 'api': 66, 'oauth': 6, 'dc': 1})
+# prints the provider count, then the count per mode
 ```
 <!-- facts:end -->
 
