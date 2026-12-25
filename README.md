@@ -130,7 +130,7 @@ Connecting a domain for email means DNS records for authentication, not just rou
 
 ## MCP servers and AI-agent tooling
 
-- [customdomain-mcp](https://github.com/CUSTOM-DOMAIN-APP/customdomain-mcp) - Hosted MCP server, version 0.8.0, with 29 tools for building and running a custom domain integration: applications, API keys, widget tokens, webhooks, connection status and diagnosis, certificate status, usage, members and the audit log. Registered in the official MCP registry as `ai.customdomain/mcp`; streamable HTTP endpoint at `https://mcp.customdomain.ai/mcp` (authenticated, so a bare request returns 401). No tool accepts raw DNS records as input: record values are computed server-side from vetted templates.
+- [customdomain-mcp](https://github.com/CUSTOM-DOMAIN-APP/customdomain-mcp) - Hosted MCP server, version 0.9.0, with 29 tools for building and running a custom domain integration: applications, API keys, widget tokens, webhooks, connection status and diagnosis, certificate status, usage, members and the audit log. Registered in the official MCP registry as `ai.customdomain/mcp`; streamable HTTP endpoint at `https://mcp.customdomain.ai/mcp` (authenticated, so a bare request returns 401). No tool accepts raw DNS records as input: record values are computed server-side from vetted templates.
 - [domain-check](https://github.com/saidutt46/domain-check) - Domain availability checking with MCP support.
 - [Domainee MCP server](https://github.com/CommonNinja/domainee-mcp-server) - Hosted MCP server for the Domainee custom domains API: onboard a customer's hostname, return DNS steps for their provider (with a one-click link where Domainee's Domain Connect templates are enabled), force DNS and SSL checks, and manage webhooks; 18 diagnostic tools work without a key.
 - [DomScan](https://github.com/estevecastells/domscan-mcp) - Hosted MCP server for domain availability, DNS, WHOIS/RDAP, TLS, subdomains, valuation, email authentication, and brand monitoring.
@@ -171,7 +171,7 @@ The maintainer's own pages for SaaS platforms: [custom domains for SaaS](https:/
 <!-- facts:start -->
 ### Facts and sources
 
-Plan rows updated December 2026 with the pricing change; the REST API and MCP server rows were read from the live endpoints on 2026-12-15; the other rows were read on 2026-10-30. Every number in this README traces to a row here or to a source named
+Plan rows updated December 2026 with the pricing change; the REST API and MCP server rows were read from the live endpoints on 2026-12-25; the other rows were read on 2026-10-30. Every number in this README traces to a row here or to a source named
 where it is used. If one does not, open an issue with the file and line.
 
 | Fact                             | Value                                                                                                                                                                                                               | Source                                               |
@@ -182,8 +182,8 @@ where it is used. If one does not, open an issue with the file and line.
 | Going live                       | No TXT ownership record. A domain goes `live` when every record resolves. Statuses: `pending`, `propagating`, `live`, `failed`                                                                                      | docs: concepts/connections                           |
 | HTTPS on the CustomDomain™ edge  | Scale and up. On Core, domains point at your servers and you serve TLS                                                                                                                                              | `GET /v1/plans`                                      |
 | Plans                            | Core $99 a month, includes 100 domains connected each month. Scale $899 a month, includes 1,000 a month. Enterprise by contract. No free trial on any plan. Past the included domains, connections are recorded and keep working | `GET /v1/plans`                                      |
-| REST API                         | 244 operations on 209 paths, OpenAPI 3.1.0                                                                                                                                                                          | `GET /v1/openapi.json`                               |
-| MCP server                       | `customdomain-mcp` 0.8.0, 29 tools: applications, API keys, widget tokens, webhooks, connection status and diagnosis, usage, members and the audit log                                                              | `/.well-known/agent/mcp.json` on mcp.customdomain.ai |
+| REST API                         | 245 operations on 209 paths, OpenAPI 3.1.0                                                                                                                                                                          | `GET /v1/openapi.json`                               |
+| MCP server                       | `customdomain-mcp` 0.9.0, 29 tools: applications, API keys, widget tokens, webhooks, connection status and diagnosis, usage, members and the audit log                                                              | `/.well-known/agent/mcp.json` on mcp.customdomain.ai |
 
 Check the provider split yourself:
 
